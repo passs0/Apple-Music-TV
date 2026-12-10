@@ -1,92 +1,48 @@
-<div align="center">
+<p align="center">
+  <img src="Normal%20app%20icon.png" width="128" height="128" alt="Apple Music TV"/>
+</p>
 
-![Apple Music TV](images/banner.svg)
+<h1 align="center">Apple Music TV</h1>
 
-# Apple Music TV
+<p align="center">
+  Native Apple Music client for Fire TV, Android TV, and Google TV with SF Pro typography, persistent background playback, and compact TV caching.
+</p>
 
-**A native Apple Music experience for Fire TV, Android TV, and Google TV.**
-
-[![Download APK](https://img.shields.io/badge/Download-APK-FA233B?style=for-the-badge&logo=android&logoColor=white)](https://github.com/JObersi10/apple-music-tv/releases/download/dev/app-debug.apk)
-[![Releases](https://img.shields.io/badge/All-Releases-333?style=for-the-badge&logo=github&logoColor=white)](https://github.com/JObersi10/apple-music-tv/releases)
-
-![status](https://img.shields.io/badge/status-active-brightgreen) ![platform](https://img.shields.io/badge/platform-Fire%20TV%20%7C%20Android%20TV%20%7C%20Google%20TV-blue) ![license](https://img.shields.io/badge/license-GPL--3.0-blue)
-
-<br>
-
-<img src="images/nowplaying.gif" alt="Now Playing demo" width="640">
-
-</div>
-
-> Bring your own Apple Music subscription. Streams are decrypted locally for personal playback only. Not affiliated with Apple.
+<p align="center">
+  <img src="https://img.shields.io/badge/platform-Fire%20TV%20%7C%20Android%20TV%20%7C%20Google%20TV-blue" alt="Platform"/>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="License"/></a>
+</p>
 
 ---
 
-## Features
+## What it does
 
-- **Listen Now, Browse, Library, Search** — Apple's real editorial shelves, laid out for a remote.
-- **Now Playing** with a live album-colour background and **word-by-word synced lyrics**.
-- **Artist pages, playlists, albums** — full catalog navigation.
-- **Music videos** and **radio / stations** — all playable.
-- **Background playback** and an ambient **screensaver**.
-- **Runs standalone on the TV** — a pure-Kotlin Widevine pipeline decrypts each song on-device, no computer required. An optional PC proxy server is also supported.
+- **Catalog & playback:** Listen Now, Browse, Library, Search, artist/album/playlist pages, music videos, radio stations, and word-synced lyrics built with Jetpack Compose for TV and Media3.
+- **On-device decryption:** Pure-Kotlin Widevine/CENC pipeline decrypts streams locally for personal playback using your own Apple Music subscription and Music-User-Token (optional PC proxy also supported).
+- **SF Pro typography (fork):** Bundles SF Pro Text and SF Pro Display Bold across the Compose TV theme instead of the default system font.
+- **Background audio (fork):** Keeps music playing when leaving the app rather than pausing in `onStop()`.
+- **Tuned for TV memory (fork):** Reduces Coil image caches to 24 MB in memory and 64 MB on disk, and adds R8/ProGuard minification and resource shrinking for release APKs.
 
----
+## Install
 
-## Screenshots
+Requires Android SDK / JDK 17 and `adb`:
 
-<div align="center">
+```bash
+git clone https://github.com/passs0/apple-music-tv.git
+cd apple-music-tv/android
+./gradlew assembleRelease
+adb connect <TV_IP>
+adb install -r app/build/outputs/apk/release/app-release.apk
+```
 
-**Now Playing — live album-colour background + word-synced lyrics**
-
-[![Now Playing](images/now-playing.png)](images/now-playing.png)
-
-</div>
-
-| Listen Now | Browse |
-|:---:|:---:|
-| [![Listen Now](images/listen-now.png)](images/listen-now.png) | [![Browse](images/browse.png)](images/browse.png) |
-| **Library** | **Search** |
-| [![Library](images/library.png)](images/library.png) | [![Search](images/search.png)](images/search.png) |
-| **Music Video** | **Categories** |
-| [![Music Video](images/music-video.png)](images/music-video.png) | [![Categories](images/category.png)](images/category.png) |
-
----
-
-## Installation
-
-1. **Download the APK** — [latest build](https://github.com/JObersi10/apple-music-tv/releases/download/dev/app-debug.apk) or pick one from [Releases](https://github.com/JObersi10/apple-music-tv/releases).
-2. **Sideload it** onto your Fire TV / Android TV:
-   ```bash
-   adb connect <TV_IP>
-   adb install -r app-debug.apk
-   ```
-   (Or use a sideload app like Downloader with the release URL.)
-3. **Add your Music-User-Token** — open `http://<TV_IP>:8080` on your phone and paste it in. [How to find your token →](docs/TECHNICAL.md#getting-your-music-user-token)
-
-Standalone mode needs no server. The optional PC proxy path is described in the [technical guide](docs/TECHNICAL.md#optional-pc-proxy-server).
-
----
-
-## Development
-
-Built with Jetpack Compose for TV, Media3 (ExoPlayer), Hilt, Retrofit/Moshi and Coil. The optional proxy server is a Bun + Hono app wrapping Apple Music's web APIs.
-
-Architecture, the on-device Widevine/CENC pipeline, the auth flow, CI, and build notes live in **[docs/TECHNICAL.md](docs/TECHNICAL.md)**. Deeper dives: [Apple Music API notes](docs/apple-music-api.md) · [MUT flow](docs/mut-flow.md) · [Projector mode](docs/PROJECTOR_MODE_NOTES.md).
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) to build it, [SECURITY.md](SECURITY.md) for token handling, and [ROADMAP.md](ROADMAP.md) for what's planned.
-
----
+Open `http://<TV_IP>:8080` on your phone or browser to enter your `Music-User-Token` (see [docs/TECHNICAL.md](docs/TECHNICAL.md#getting-your-music-user-token)).
 
 ## Credits
 
-The Apple Music decryption workflow was adapted from [gamdl](https://github.com/glomatico/gamdl) (MIT) and relies on [pywidevine](https://github.com/devine-dl/pywidevine) (GPL-3.0).
-
-Full attribution for every third-party component is in **[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)**.
+- Forked from [JObersi10/apple-music-tv](https://github.com/JObersi10/apple-music-tv).
+- Decryption workflow adapted from [gamdl](https://github.com/glomatico/gamdl) and [pywidevine](https://github.com/devine-dl/pywidevine). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- Built with [Google Antigravity](https://antigravity.google) — SF Pro theme integration, background playback, cache tuning, and release build configuration, steered and tested by hand.
 
 ## License
 
-Licensed under **[GPL-3.0](LICENSE)**. Third-party components retain their own licenses (see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
-
-## Disclaimer
-
-For personal and educational use. Apple Music, its content, and its trademarks belong to Apple. This project is not affiliated with, or endorsed by, Apple.
+[GPL-3.0](LICENSE) — Apple Music, its content, and its trademarks belong to Apple. For personal use only; not affiliated with Apple.

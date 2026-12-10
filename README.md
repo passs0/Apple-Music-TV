@@ -28,8 +28,8 @@
 Requires Android SDK / JDK 17 and `adb`:
 
 ```bash
-git clone https://github.com/passs0/apple-music-tv.git
-cd apple-music-tv/android
+git clone https://github.com/passs0/Apple-Music-TV.git
+cd Apple-Music-TV/android
 ./gradlew assembleRelease
 adb connect <TV_IP>
 adb install -r app/build/outputs/apk/release/app-release.apk

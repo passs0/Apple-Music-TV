@@ -1,0 +1,8 @@
+-keepattributes Signature,InnerClasses,EnclosingMethod,*Annotation*
+-keep class com.applemusicktv.** { *; }
+-keep class com.squareup.moshi.** { *; }
+-keepclassmembers class com.squareup.moshi.** { *; }
+-dontwarn okhttp3.**
+-dontwarn okio.**
+-dontwarn retrofit2.**
+-dontwarn com.squareup.moshi.**

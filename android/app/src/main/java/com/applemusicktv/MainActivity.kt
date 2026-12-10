@@ -116,8 +116,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onStop() {
         super.onStop()
-        // Background audio is for Picture-in-Picture only: leaving the app any other way pauses.
-        if (!isInPictureInPictureMode) playerVm.pause()
+        // Keep audio playing in the background when leaving the app.
     }
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
